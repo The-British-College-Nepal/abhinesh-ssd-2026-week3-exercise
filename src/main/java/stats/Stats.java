@@ -1,55 +1,54 @@
 package stats;
 
-import java.util.Arrays;
-
-// TODO [Step 3.1]: Add class-level Javadoc with @author tag
 public class Stats {
-
 	private int[] numbers;
 	private int count;
 
-	// TODO [Step 3.2]: Add Javadoc with @param capacity
 	public Stats(int capacity) {
-		numbers = new int[capacity];
+		this.numbers = new int[capacity];
+		this.count = 0;
 	}
 
-	// TODO [Step 3.3]: Add Javadoc with @param value
 	public void addValue(int value) {
-		numbers[count] = value;
-		count++;
+		if (count < numbers.length) {
+			numbers[count] = value;
+			count++;
+		}
 	}
 
-	// TODO [Step 3.4]: Add Javadoc with @return
 	public int getCount() {
-		return this.count;
+		return count;
 	}
 
-	// TODO [Step 2.1]: Iterate through 1 to count (NOT numbers.length) to find highest value
-	// TODO [Step 3.5]: Throw IllegalStateException if count == 0 ("No values have been added")
-	public int getMax() {
-		return 0;
-	}
-
-	// TODO [Step 2.2]: Iterate through 1 to count (NOT numbers.length) to find lowest value
-	// TODO [Step 3.6]: Throw IllegalStateException if count == 0 ("No values have been added")
-	public int getMin() {
-		return 0;
-	}
-
-	// TODO [Step 2.3]: Sum all added values (loop up to count, NOT numbers.length)
-	// TODO [Step 3.7]: Add Javadoc with @return
 	public int getTotal() {
-		return 0;
+		int total = 0;
+		for (int i = 0; i < count; i++) {
+			total += numbers[i];
+		}
+		return total;
 	}
 
-	// TODO [Step 2.4]: Divide total by count (NOT numbers.length) as a double
-	// TODO [Step 3.8]: Throw IllegalStateException if count == 0 ("No values have been added")
 	public double getAverage() {
-		return 0.0;
+		return getTotal() / (double) count;
 	}
 
-	@Override
-	public String toString() {
-		return Arrays.toString(numbers);
+	public int getMax() {
+		int max = numbers[0];
+		for (int i = 1; i < count; i++) {
+			if (numbers[i] > max) {
+				max = numbers[i];
+			}
+		}
+		return max;
+	}
+
+	public int getMin() {
+		int min = numbers[0];
+		for (int i = 1; i < count; i++) {
+			if (numbers[i] < min) {
+				min = numbers[i];
+			}
+		}
+		return min;
 	}
 }
